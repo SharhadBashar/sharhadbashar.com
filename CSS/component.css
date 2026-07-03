@@ -233,6 +233,32 @@ section_main a {
 	text-decoration:none;
 }
 
+/* Contact page icon grid: 6 across on desktop, 2 across on mobile */
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  align-items: center;
+  justify-items: center;
+  gap: 30px 45px;
+}
+
+.contact-links img {
+  width: 48px;
+  height: 48px;
+  vertical-align: middle;
+}
+
+.contact-links .emoji {
+  line-height: 1;
+}
+
+@media (max-width: 800px) {
+  .contact-links {
+    grid-template-columns: repeat(2, auto);
+    gap: 25px 45px;
+  }
+}
+
 .link-padding {
 	padding-top: 40px;
 	padding-bottom: 40px;
