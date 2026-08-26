@@ -117,8 +117,9 @@
 
     function getLayout(w, h) {
         var mapAspect = 2;
-        var availW = w * 0.72;
-        var availH = h * 0.72;
+        var scale = h > w ? 0.9 : 0.42;
+        var availW = w * scale;
+        var availH = h * scale;
         var mapW;
         var mapH;
 
