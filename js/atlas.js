@@ -1,6 +1,6 @@
 (function () {
     var NEW_YORK = { lat: 40.7128, lon: -74.006 };
-    var ORANGE = '#f0a000';
+    var ORANGE = '#e8b040';
     var SHADE_W = 360;
     var SHADE_H = 180;
     var SHADE_MS = 15000;
@@ -160,9 +160,9 @@
                 if (cosz >= 0) {
                     var warmth = Math.pow(cosz, 0.85);
                     r = 255;
-                    g = 170;
-                    b = 80;
-                    a = 22 + 36 * warmth;
+                    g = 186;
+                    b = 110;
+                    a = 16 + 28 * warmth;
                 } else {
                     a = 0;
                 }
@@ -215,9 +215,9 @@
 
         var sun = sunPosition(new Date());
         target.save();
-        target.strokeStyle = '#e8a83a';
+        target.strokeStyle = '#e0b65c';
         target.lineWidth = 2.2;
-        target.shadowColor = '#e8a83a';
+        target.shadowColor = '#e0b65c';
         target.shadowBlur = 3;
         target.lineJoin = 'round';
         target.lineCap = 'round';
