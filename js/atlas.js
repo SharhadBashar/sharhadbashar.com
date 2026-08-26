@@ -159,10 +159,10 @@
 
                 if (cosz >= 0) {
                     var warmth = Math.pow(cosz, 0.85);
-                    r = 48;
-                    g = 48;
-                    b = 48;
-                    a = 70 + 90 * warmth;
+                    r = 255;
+                    g = 145;
+                    b = 40;
+                    a = 55 + 85 * warmth;
                 } else {
                     a = 0;
                 }
@@ -215,8 +215,10 @@
 
         var sun = sunPosition(new Date());
         target.save();
-        target.strokeStyle = ORANGE;
-        target.lineWidth = 2.1;
+        target.strokeStyle = '#ffd56a';
+        target.lineWidth = 2.3;
+        target.shadowColor = '#ffd56a';
+        target.shadowBlur = 6;
         target.lineJoin = 'round';
         target.lineCap = 'round';
         target.beginPath();
