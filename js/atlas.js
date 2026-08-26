@@ -188,7 +188,7 @@
             return;
         }
 
-        var lineW = Math.max(1.6, Math.min(2.4, layout.mapW / 700));
+        var lineW = Math.max(0.7, Math.min(1.1, layout.mapW / 1400));
         target.save();
         target.lineJoin = 'round';
         target.miterLimit = 2;
@@ -221,7 +221,7 @@
         var sun = sunPosition(new Date());
         target.save();
         target.strokeStyle = ORANGE;
-        target.lineWidth = 1.15;
+        target.lineWidth = 2.1;
         target.lineJoin = 'round';
         target.lineCap = 'round';
         target.beginPath();
