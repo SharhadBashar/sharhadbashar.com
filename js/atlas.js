@@ -170,10 +170,10 @@
                     a = 70 + 80 * depth;
                 }
 
-                var twilight = Math.exp(-Math.pow(cosz / 0.035, 2));
+                var twilight = Math.exp(-Math.pow(cosz / 0.01, 2));
                 r = Math.min(255, r + 255 * twilight);
                 g = Math.min(255, g + 90 * twilight);
-                a = Math.min(180, a + 50 * twilight);
+                a = Math.min(160, a + 18 * twilight);
 
                 data[i] = r;
                 data[i + 1] = g;
@@ -218,6 +218,52 @@
         target.restore();
     }
 
+    function drawTerminator(target) {
+        if (!layout) {
+            return;
+        }
+
+        var sun = sunPosition(new Date());
+        target.save();
+        target.strokeStyle = ORANGE;
+        target.lineWidth = 1.15;
+        target.lineJoin = 'round';
+        target.lineCap = 'round';
+        target.beginPath();
+
+        if (Math.abs(sun.lat) < 0.35) {
+            var meridians = [sun.lon + 90, sun.lon - 90];
+            for (var m = 0; m < meridians.length; m++) {
+                var lon = meridians[m];
+                lon = ((lon + 540) % 360) - 180;
+                var top = project(lon, 90);
+                var bot = project(lon, -90);
+                if (m === 0) {
+                    target.moveTo(top.x, top.y);
+                } else {
+                    target.moveTo(top.x, top.y);
+                }
+                target.lineTo(bot.x, bot.y);
+            }
+        } else {
+            var dec = sun.lat * Math.PI / 180;
+            for (var i = 0; i <= 360; i++) {
+                var lon2 = -180 + i;
+                var hour = (lon2 - sun.lon) * Math.PI / 180;
+                var lat = Math.atan(-Math.cos(hour) / Math.tan(dec)) * 180 / Math.PI;
+                var p = project(lon2, lat);
+                if (i === 0) {
+                    target.moveTo(p.x, p.y);
+                } else {
+                    target.lineTo(p.x, p.y);
+                }
+            }
+        }
+
+        target.stroke();
+        target.restore();
+    }
+
     function rebuildStatic() {
         if (!layout || !staticCtx) {
             return;
@@ -234,6 +280,7 @@
         staticCtx.fillRect(0, 0, width, height);
         staticCtx.drawImage(shadeCanvas, layout.ox, layout.oy, layout.mapW, layout.mapH);
         drawCountries(staticCtx);
+        drawTerminator(staticCtx);
 
         staticCtx.save();
         staticCtx.strokeStyle = 'rgba(255, 106, 0, 0.45)';
