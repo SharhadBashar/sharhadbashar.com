@@ -1,6 +1,6 @@
 (function () {
     var NEW_YORK = { lat: 40.7128, lon: -74.006 };
-    var ORANGE = '#ffb000';
+    var ORANGE = '#f0a000';
     var SHADE_W = 360;
     var SHADE_H = 180;
     var SHADE_MS = 15000;
@@ -215,9 +215,9 @@
 
         var sun = sunPosition(new Date());
         target.save();
-        target.strokeStyle = '#ffc14d';
+        target.strokeStyle = '#e8a83a';
         target.lineWidth = 2.2;
-        target.shadowColor = '#ffc14d';
+        target.shadowColor = '#e8a83a';
         target.shadowBlur = 3;
         target.lineJoin = 'round';
         target.lineCap = 'round';
