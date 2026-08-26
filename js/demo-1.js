@@ -37,7 +37,13 @@
 
         resize();
         locateUser();
-        loadWorld();
+        if (window.ATLAS_WORLD) {
+            world = window.ATLAS_WORLD;
+            rebuildCountryPath();
+            rebuildStatic();
+        } else {
+            loadWorld();
+        }
 
         window.addEventListener('resize', resize);
         window.addEventListener('scroll', scrollCheck);
@@ -117,9 +123,9 @@
 
     function getLayout(w, h) {
         var mapAspect = 2;
-        var scale = h > w ? 0.9 : 0.42;
-        var availW = w * scale;
-        var availH = h * scale;
+        var pad = Math.min(w, h) * 0.07;
+        var availW = Math.max(160, w - pad * 2);
+        var availH = Math.max(80, h - pad * 2);
         var mapW;
         var mapH;
 
@@ -216,23 +222,22 @@
                 var a = 0;
 
                 if (cosz >= 0) {
-                    var warmth = Math.pow(cosz, 1.15);
                     r = 255;
                     g = 106;
                     b = 0;
-                    a = 16 + 38 * warmth;
+                    a = 8 * Math.pow(cosz, 1.2);
                 } else {
-                    var depth = Math.min(1, -cosz / 0.22);
+                    var depth = Math.min(1, -cosz / 0.18);
                     r = 0;
                     g = 0;
                     b = 0;
-                    a = 155 + 70 * depth;
+                    a = 120 + 90 * depth;
                 }
 
-                var twilight = Math.exp(-Math.pow(cosz / 0.085, 2));
+                var twilight = Math.exp(-Math.pow(cosz / 0.04, 2));
                 r = Math.min(255, r + 255 * twilight);
-                g = Math.min(255, g + 106 * twilight);
-                a = Math.min(255, a + 90 * twilight);
+                g = Math.min(255, g + 90 * twilight);
+                a = Math.min(220, a + 55 * twilight);
 
                 data[i] = r;
                 data[i + 1] = g;
@@ -296,24 +301,26 @@
         staticCtx.fillStyle = '#000000';
         staticCtx.fillRect(0, 0, width, height);
 
-        staticCtx.drawImage(shadeCanvas, layout.ox, layout.oy, layout.mapW, layout.mapH);
         drawGraticule(staticCtx);
 
         if (countryPath) {
+            var lineW = Math.max(1.4, Math.min(2.4, layout.mapW / 620));
             staticCtx.save();
-            staticCtx.strokeStyle = 'rgba(255, 106, 0, 0.35)';
-            staticCtx.lineWidth = 2.4;
             staticCtx.lineJoin = 'round';
             staticCtx.miterLimit = 2;
+            staticCtx.strokeStyle = 'rgba(255, 106, 0, 0.55)';
+            staticCtx.lineWidth = lineW + 1.6;
             staticCtx.stroke(countryPath);
             staticCtx.strokeStyle = ORANGE;
-            staticCtx.lineWidth = 1;
+            staticCtx.lineWidth = lineW;
             staticCtx.stroke(countryPath);
             staticCtx.restore();
         }
 
+        staticCtx.drawImage(shadeCanvas, layout.ox, layout.oy, layout.mapW, layout.mapH);
+
         staticCtx.save();
-        staticCtx.strokeStyle = 'rgba(255, 106, 0, 0.4)';
+        staticCtx.strokeStyle = 'rgba(255, 106, 0, 0.45)';
         staticCtx.lineWidth = 1;
         staticCtx.strokeRect(layout.ox + 0.5, layout.oy + 0.5, layout.mapW - 1, layout.mapH - 1);
         staticCtx.restore();
@@ -373,9 +380,10 @@
                 rebuildStatic();
             }
 
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(staticCanvas, 0, 0);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, width, height);
-            ctx.drawImage(staticCanvas, 0, 0, width, height);
             drawPing(ctx, time);
         }
         requestAnimationFrame(tick);
