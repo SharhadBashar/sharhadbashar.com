@@ -10,7 +10,6 @@
     var layout = null;
     var userLocation = { lat: NEW_YORK.lat, lon: NEW_YORK.lon };
     var shadeCanvas = null;
-    var nightCanvas = null;
     var shadeAt = 0;
     var staticCanvas = null;
     var staticCtx = null;
@@ -31,9 +30,6 @@
         shadeCanvas = document.createElement('canvas');
         shadeCanvas.width = SHADE_W;
         shadeCanvas.height = SHADE_H;
-        nightCanvas = document.createElement('canvas');
-        nightCanvas.width = SHADE_W;
-        nightCanvas.height = SHADE_H;
 
         resize();
         locateUser();
@@ -141,11 +137,8 @@
     function rebuildShade(date) {
         var sun = sunPosition(date);
         var shadeCtx = shadeCanvas.getContext('2d');
-        var nightCtx = nightCanvas.getContext('2d');
         var img = shadeCtx.createImageData(SHADE_W, SHADE_H);
-        var nightImg = nightCtx.createImageData(SHADE_W, SHADE_H);
         var data = img.data;
-        var nightData = nightImg.data;
         var dec = sun.lat * Math.PI / 180;
         var slon = sun.lon * Math.PI / 180;
         var sinDec = Math.sin(dec);
@@ -163,7 +156,6 @@
                 var g = 0;
                 var b = 0;
                 var a = 0;
-                var na = 0;
 
                 if (cosz >= 0) {
                     var warmth = Math.pow(cosz, 0.85);
@@ -172,23 +164,17 @@
                     b = 80;
                     a = 22 + 36 * warmth;
                 } else {
-                    var depth = Math.min(1, -cosz / 0.14);
-                    na = 150 + 70 * depth;
+                    a = 0;
                 }
 
                 data[i] = r;
                 data[i + 1] = g;
                 data[i + 2] = b;
                 data[i + 3] = a;
-                nightData[i] = 0;
-                nightData[i + 1] = 0;
-                nightData[i + 2] = 0;
-                nightData[i + 3] = na;
             }
         }
 
         shadeCtx.putImageData(img, 0, 0);
-        nightCtx.putImageData(nightImg, 0, 0);
         shadeAt = date.getTime();
     }
 
@@ -286,7 +272,6 @@
         staticCtx.fillRect(0, 0, width, height);
         staticCtx.drawImage(shadeCanvas, layout.ox, layout.oy, layout.mapW, layout.mapH);
         drawCountries(staticCtx);
-        staticCtx.drawImage(nightCanvas, layout.ox, layout.oy, layout.mapW, layout.mapH);
         drawTerminator(staticCtx);
     }
 
