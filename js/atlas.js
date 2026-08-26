@@ -158,19 +158,11 @@
                 var a = 0;
 
                 if (cosz >= 0) {
-                    a = 6 * Math.pow(cosz, 1.2);
-                    r = 255;
-                    g = 106;
-                    b = 0;
+                    a = 0;
                 } else {
-                    var depth = Math.min(1, -cosz / 0.18);
-                    a = 70 + 80 * depth;
+                    var depth = Math.min(1, -cosz / 0.12);
+                    a = 165 + 55 * depth;
                 }
-
-                var twilight = Math.exp(-Math.pow(cosz / 0.01, 2));
-                r = Math.min(255, r + 255 * twilight);
-                g = Math.min(255, g + 90 * twilight);
-                a = Math.min(160, a + 18 * twilight);
 
                 data[i] = r;
                 data[i + 1] = g;
@@ -274,6 +266,7 @@
         staticCtx.fillStyle = '#000000';
         staticCtx.fillRect(0, 0, width, height);
         drawCountries(staticCtx);
+        staticCtx.drawImage(shadeCanvas, layout.ox, layout.oy, layout.mapW, layout.mapH);
         drawTerminator(staticCtx);
     }
 
