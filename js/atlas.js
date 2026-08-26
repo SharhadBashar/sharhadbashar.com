@@ -1,6 +1,6 @@
 (function () {
     var NEW_YORK = { lat: 40.7128, lon: -74.006 };
-    var ORANGE = '#ff6a00';
+    var ORANGE = '#ff9100';
     var SHADE_W = 360;
     var SHADE_H = 180;
     var SHADE_MS = 15000;
@@ -90,18 +90,15 @@
 
     function getLayout(w, h) {
         var mapAspect = 2;
-        var pad = Math.min(w, h) * 0.06;
-        var availW = Math.max(160, w - pad * 2);
-        var availH = Math.max(80, h - pad * 2);
         var mapW;
         var mapH;
 
-        if (availW / availH > mapAspect) {
-            mapH = availH;
-            mapW = availH * mapAspect;
+        if (w / h > mapAspect) {
+            mapW = w;
+            mapH = w / mapAspect;
         } else {
-            mapW = availW;
-            mapH = availW / mapAspect;
+            mapH = h;
+            mapW = h * mapAspect;
         }
 
         return {
@@ -191,11 +188,10 @@
             return;
         }
 
-        var lineW = Math.max(1.5, Math.min(2.8, layout.mapW / 500));
+        var lineW = Math.max(1.6, Math.min(2.4, layout.mapW / 700));
         target.save();
         target.lineJoin = 'round';
         target.miterLimit = 2;
-        target.fillStyle = 'rgba(255, 106, 0, 0.5)';
         target.strokeStyle = ORANGE;
         target.lineWidth = lineW;
 
@@ -212,7 +208,6 @@
                 target.lineTo(p.x, p.y);
             }
             target.closePath();
-            target.fill();
             target.stroke();
         }
         target.restore();
@@ -278,15 +273,8 @@
         staticCtx.clearRect(0, 0, width, height);
         staticCtx.fillStyle = '#000000';
         staticCtx.fillRect(0, 0, width, height);
-        staticCtx.drawImage(shadeCanvas, layout.ox, layout.oy, layout.mapW, layout.mapH);
         drawCountries(staticCtx);
         drawTerminator(staticCtx);
-
-        staticCtx.save();
-        staticCtx.strokeStyle = 'rgba(255, 106, 0, 0.45)';
-        staticCtx.lineWidth = 1;
-        staticCtx.strokeRect(layout.ox + 0.5, layout.oy + 0.5, layout.mapW - 1, layout.mapH - 1);
-        staticCtx.restore();
     }
 
     function drawPing(target, time) {
