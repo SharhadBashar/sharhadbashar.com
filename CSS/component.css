@@ -215,13 +215,14 @@ section_main a {
 	margin: 0;
 	padding: 0;
 	padding-bottom: 20px;
-	color: #f9f1e9;
+	color: #ffffff;
 	text-align: center;
 	top: 65%;
 	left: 50.5%;
 	-webkit-transform: translate3d(-50%,-50%,0);
 	transform: translate3d(-50%,-50%,0);
-	color: #f9f1e9;
+	color: #ffffff;
+	text-shadow: 0 1px 2px #000, 0 0 14px rgba(0, 0, 0, 0.9);
 }
 
 @media (max-width: 800px) {
@@ -242,10 +243,14 @@ section_main a {
 }
 
 .link-title {
-	color: #f9f1e9;
+	color: #ffffff;
 	text-align: center;
-	color: silver;
-	text-decoration:none;
+	text-decoration: none;
+	text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, 0.9);
+}
+
+.link-title:hover {
+	color: #ffe7b3;
 }
 
 /* Contact page icon grid: 6 across on desktop, 2 across on mobile */
