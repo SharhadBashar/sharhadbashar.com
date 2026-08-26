@@ -162,7 +162,7 @@
                     r = 255;
                     g = 145;
                     b = 40;
-                    a = 55 + 85 * warmth;
+                    a = 38 + 55 * warmth;
                 } else {
                     a = 0;
                 }
@@ -215,10 +215,10 @@
 
         var sun = sunPosition(new Date());
         target.save();
-        target.strokeStyle = '#ffd56a';
-        target.lineWidth = 2.3;
-        target.shadowColor = '#ffd56a';
-        target.shadowBlur = 6;
+        target.strokeStyle = '#ffc14d';
+        target.lineWidth = 2.2;
+        target.shadowColor = '#ffc14d';
+        target.shadowBlur = 3;
         target.lineJoin = 'round';
         target.lineCap = 'round';
         target.beginPath();
