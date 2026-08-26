@@ -117,22 +117,25 @@
 
     function getLayout(w, h) {
         var mapAspect = 2;
-        var viewAspect = w / h;
-        var mapW, mapH, ox, oy;
+        var availW = w * 0.72;
+        var availH = h * 0.72;
+        var mapW;
+        var mapH;
 
-        if (viewAspect > mapAspect) {
-            mapH = h;
-            mapW = h * mapAspect;
-            ox = (w - mapW) / 2;
-            oy = 0;
+        if (availW / availH > mapAspect) {
+            mapH = availH;
+            mapW = availH * mapAspect;
         } else {
-            mapW = w;
-            mapH = w / mapAspect;
-            ox = 0;
-            oy = (h - mapH) / 2;
+            mapW = availW;
+            mapH = availW / mapAspect;
         }
 
-        return { mapW: mapW, mapH: mapH, ox: ox, oy: oy };
+        return {
+            mapW: mapW,
+            mapH: mapH,
+            ox: (w - mapW) / 2,
+            oy: (h - mapH) / 2
+        };
     }
 
     function project(lon, lat) {
@@ -326,38 +329,38 @@
         }
 
         var t = time / 1000;
-        var rings = 2;
+        var rings = 3;
         var i;
 
         target.save();
         target.translate(p.x, p.y);
 
         for (i = 0; i < rings; i++) {
-            var phase = (t * 0.55 + i / rings) % 1;
-            var radius = 6 + phase * 34;
+            var phase = (t * 0.6 + i / rings) % 1;
+            var radius = 8 + phase * 42;
             var alpha = 1 - phase;
             target.beginPath();
             target.arc(0, 0, radius, 0, Math.PI * 2);
-            target.strokeStyle = 'rgba(255, 106, 0, ' + (alpha * 0.75) + ')';
-            target.lineWidth = 2;
+            target.strokeStyle = 'rgba(255, 106, 0, ' + (alpha * 0.85) + ')';
+            target.lineWidth = 2.2;
             target.stroke();
         }
 
         target.shadowColor = ORANGE;
-        target.shadowBlur = 18;
+        target.shadowBlur = 22;
         target.beginPath();
-        target.arc(0, 0, 5.5, 0, Math.PI * 2);
-        target.fillStyle = 'rgba(255, 160, 60, 0.35)';
+        target.arc(0, 0, 7, 0, Math.PI * 2);
+        target.fillStyle = 'rgba(255, 160, 60, 0.4)';
         target.fill();
 
         target.beginPath();
-        target.arc(0, 0, 3.2, 0, Math.PI * 2);
+        target.arc(0, 0, 4.2, 0, Math.PI * 2);
         target.fillStyle = ORANGE;
         target.fill();
 
         target.shadowBlur = 0;
         target.beginPath();
-        target.arc(0, 0, 1.3, 0, Math.PI * 2);
+        target.arc(0, 0, 1.6, 0, Math.PI * 2);
         target.fillStyle = '#fff3e0';
         target.fill();
         target.restore();
