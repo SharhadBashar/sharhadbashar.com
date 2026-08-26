@@ -1,6 +1,6 @@
 (function () {
     var NEW_YORK = { lat: 40.7128, lon: -74.006 };
-    var ORANGE = '#ff9100';
+    var ORANGE = '#ffb000';
     var SHADE_W = 360;
     var SHADE_H = 180;
     var SHADE_MS = 15000;
@@ -160,9 +160,9 @@
                 if (cosz >= 0) {
                     var warmth = Math.pow(cosz, 0.85);
                     r = 255;
-                    g = 170;
-                    b = 80;
-                    a = 22 + 36 * warmth;
+                    g = 190;
+                    b = 120;
+                    a = 14 + 24 * warmth;
                 } else {
                     a = 0;
                 }
