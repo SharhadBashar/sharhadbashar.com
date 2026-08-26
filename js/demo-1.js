@@ -175,6 +175,7 @@
                         var p = project(ring[i][0], ring[i][1]);
                         countryPath.lineTo(p.x, p.y);
                     }
+                    countryPath.closePath();
                 });
             });
         });
@@ -304,13 +305,12 @@
         drawGraticule(staticCtx);
 
         if (countryPath) {
-            var lineW = Math.max(1.4, Math.min(2.4, layout.mapW / 620));
+            var lineW = Math.max(1.6, Math.min(2.6, layout.mapW / 560));
             staticCtx.save();
             staticCtx.lineJoin = 'round';
             staticCtx.miterLimit = 2;
-            staticCtx.strokeStyle = 'rgba(255, 106, 0, 0.55)';
-            staticCtx.lineWidth = lineW + 1.6;
-            staticCtx.stroke(countryPath);
+            staticCtx.fillStyle = 'rgba(255, 106, 0, 0.32)';
+            staticCtx.fill(countryPath, 'evenodd');
             staticCtx.strokeStyle = ORANGE;
             staticCtx.lineWidth = lineW;
             staticCtx.stroke(countryPath);
@@ -318,6 +318,17 @@
         }
 
         staticCtx.drawImage(shadeCanvas, layout.ox, layout.oy, layout.mapW, layout.mapH);
+
+        if (countryPath) {
+            var topW = Math.max(1.2, Math.min(2.2, layout.mapW / 640));
+            staticCtx.save();
+            staticCtx.lineJoin = 'round';
+            staticCtx.miterLimit = 2;
+            staticCtx.strokeStyle = ORANGE;
+            staticCtx.lineWidth = topW;
+            staticCtx.stroke(countryPath);
+            staticCtx.restore();
+        }
 
         staticCtx.save();
         staticCtx.strokeStyle = 'rgba(255, 106, 0, 0.45)';
