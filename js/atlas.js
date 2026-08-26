@@ -160,9 +160,9 @@
                 if (cosz >= 0) {
                     var warmth = Math.pow(cosz, 0.85);
                     r = 255;
-                    g = 190;
-                    b = 120;
-                    a = 14 + 24 * warmth;
+                    g = 170;
+                    b = 80;
+                    a = 22 + 36 * warmth;
                 } else {
                     a = 0;
                 }
