@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en" class="night" data-light="#87c7f5" data-dark="#0c153a">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c153a" />
+    <meta name="author" content="Sharhad Bashar" />
+    <title>Sharhad Bashar — AI Engineer &amp; Founder</title>
+    <meta
+      name="description"
+      content="Sharhad Bashar is a New York AI engineer and co-founder of InspectlyAI. Explore his work on AI agents, language models, and computer vision."
+    />
+    <link rel="icon" type="image/png" href="../Images/skyline/pixel-me.png" />
+    <script>
+      // Apply the saved theme before the first paint.
+      try {
+        if (localStorage.getItem("sharhad-theme-skyline") === "light") {
+          document.documentElement.classList.remove("night");
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="CSS/skyline.css" />
+    <script defer src="js/skyline.js"></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <g id="spark">
+          <path fill="currentColor" d="M6 0h2v4h2v2h4v2h-4v2H8v4H6v-4H4V8H0V6h4V4h2Z" />
+          <path fill="#ffcb4c" d="M6 4h2v2h2v2H8v2H6V8H4V6h2Z" />
+        </g>
+        <path id="icon-up" d="M12 21V3m-7 7 7-7 7 7" />
+        <path id="icon-down" d="M12 3v18m-7-7 7 7 7-7" />
+        <path id="icon-upRight" d="M5 19 19 5M6 5h13v13" />
+        <path id="icon-download" d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5" />
+        <path id="icon-branch" d="M2 1h5v5H5v3h2V7h4V6H9V1h5v5h-1v3H9v2H7v4H2v-4h1V6H2Z" />
+      </defs>
+    </svg>
+    <header>
+      <div class="location">
+        <a class="logo" href="#top" aria-label="Sharhad Bashar, home">
+          <span class="avatar">
+            <svg class="nightmode" aria-hidden="true" viewBox="0 0 32 32" shape-rendering="crispEdges">
+              <path fill="#c6d5ed" d="M23 0h9v32H0v-9h4v2h4v2h11v-2h4v-2h3v-3h2V9h-1V5h-2V2h-2Z" />
+              <path fill="#9baed1" d="M32 13v19H6v-3h12v-1h4v-2h3v-2h2v-2h2v-4h1v-5Z" />
+              <path fill="#bacbe6" d="M4 8h3v3H6v1H3V9h1ZM1 15h2v2H1zM4 20h3v1h1v3H4zM23 4h2v2h-2z" />
+              <path fill="#91a6ca" d="M3 9h1V8h3v1H5v1H3ZM4 20h3v1H5v1H4ZM27 10h2v1h1v3h-3v-1h-1v-2h1ZM26 18h2v2h-2z" />
+              <path fill="#fff" d="M3 12h3v1H3zM6 5h2v1H6zM1 17h2v1H1zM27 14h3v1h-3z" />
+            </svg>
+            <img class="sprite" src="../Images/skyline/pixel-me.png" alt="" width="27" height="32" />
+          </span>
+        </a>
+        <span class="mono">New York, NY</span>
+      </div>
+      <div class="controls">
+        <nav aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#research">Research</a>
+          <a href="#contact">Contact</a>
+          <a
+            class="inline resume"
+            href="../Files/Sharhad%20Bashar%20Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Résumé (PDF, opens in a new tab)"
+            title="Open résumé (PDF)"
+          >
+            <span>Résumé</span>
+            <span class="short">CV</span>
+            <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24">
+              <use href="#icon-upRight" />
+            </svg>
+          </a>
+          <a
+            class="inline book"
+            href="https://calendly.com/sharhadbashar09/new-meeting"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book a call on Calendly, 30 minutes"
+            title="Book a 30-minute call on Calendly"
+          >
+            <span>Book a call</span>
+            <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24">
+              <use href="#icon-upRight" />
+            </svg>
+            <svg aria-hidden="true" class="icon calendar" viewBox="0 0 24 24">
+              <path d="M3 5h18v16H3zM3 10h18M7 3v4m10-4v4m-8 8 2 2 4-4" />
+            </svg>
+          </a>
+        </nav>
+        <button
+          id="theme"
+          type="button"
+          hidden
+          aria-label="Dark mode"
+          aria-pressed="true"
+          title="Switch to light mode"
+        >
+          <svg class="daymode" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M5 1h4v2H7v4h2v2h4V7h2v4h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2zM12 1v1h1v1h1v1h-1v1h-1v1h-1V5h-1V4H9V3h1V2h1V1Z"
+            />
+          </svg>
+          <svg class="nightmode" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v2h2v4h-2v2H6v-2H4V6h2Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="landing">
+      <div class="stars nightmode" aria-hidden="true">
+        <svg class="shooting-star" viewBox="0 0 112 34" shape-rendering="crispEdges">
+          <defs>
+            <linearGradient id="starlight">
+              <stop stop-color="#fff6bd" />
+              <stop offset=".35" stop-color="#a3caff" />
+              <stop offset="1" stop-color="#928cff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="none"
+            stroke="url(#starlight)"
+            stroke-width="2"
+            d="M7 27h8v-2h8v-2h8v-2h8v-2h8v-2h8v-2h8v-2h8v-2h8v-2h8v-2h8v-2h8v-2h8"
+          />
+          <path fill="#b9d9ff" d="M21 17h2v2h-2zM32 26h2v2h-2zM56 9h2v2h-2zM74 16h2v2h-2z" />
+          <use href="#spark" y="20" />
+        </svg>
+      </div>
+      <div class="daymode" aria-hidden="true">
+        <img alt="" width="170" height="48" src="../Images/skyline/cloud-1.png" class="cloud c1" />
+        <img alt="" width="170" height="48" src="../Images/skyline/cloud-3.png" class="cloud c2" />
+        <img alt="" width="170" height="48" src="../Images/skyline/cloud-2.png" class="cloud c3" />
+        <img alt="" width="170" height="48" src="../Images/skyline/cloud-1.png" class="cloud c4" />
+        <img alt="" width="170" height="48" src="../Images/skyline/cloud-2.png" class="cloud c5" />
+      </div>
+      <div class="city" aria-hidden="true">
+        <img class="daymode" width="768" height="220" src="../Images/skyline/nyc-day.png" alt="" />
+        <img class="nightmode" width="768" height="220" src="../Images/skyline/nyc-night.png" alt="" />
+      </div>
+      <div class="hero">
+        <div class="subhead">
+          <svg aria-hidden="true" class="spark" viewBox="0 0 14 14"><use href="#spark" /></svg>
+          AI Engineer &amp; Founder
+          <svg aria-hidden="true" class="spark" viewBox="0 0 14 14"><use href="#spark" /></svg>
+        </div>
+        <h1>Sharhad Bashar</h1>
+        <p>I build AI agents in New York. I led engineering on Via at Fora and co-founded InspectlyAI.</p>
+        <div class="buttons">
+          <a class="button" href="#work">
+            View work
+            <svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><use href="#icon-down" /></svg>
+          </a>
+          <a
+            class="button white"
+            href="../Files/Sharhad%20Bashar%20Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Résumé
+            <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24"><use href="#icon-upRight" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <main id="main" class="wrap" tabindex="-1">
+      <section id="work">
+        <div class="bar">
+          <h2>Selected work</h2>
+          <div class="filters" hidden role="group" aria-label="Filter projects">
+            <button type="button" data-type="all" aria-pressed="true">All</button>
+            <button type="button" data-type="product" aria-pressed="false">Products</button>
+            <button type="button" data-type="code" aria-pressed="false">GitHub</button>
+          </div>
+        </div>
+        <p class="visually-hidden" role="status" id="filter-count"></p>
+        <div class="grid">
+          <article data-category="product">
+            <div class="card-head">
+              <svg viewBox="0 0 22 22" aria-hidden="true">
+                <path fill="#172448" d="M7 2h8v4h5v2h2v11h-2v2H2v-2H0V8h2V6h5z" />
+                <path fill="#bf633e" d="M2 8h18v11H2z" />
+                <path fill="#f3a74f" d="M2 8h18v8H2z" />
+                <path fill="#fff3cd" d="M9 4h4v2H9zM4 9h4v2H4z" />
+                <path fill="#773e3d" d="M5 8h2v11H5zm10 0h2v11h-2z" />
+                <path fill="#ffcf54" d="M5 12h2v3H5zm10 0h2v3h-2z" />
+              </svg>
+              <span class="small">Fora Travel</span>
+            </div>
+            <h3>Via</h3>
+            <p>
+              I connected an AI assistant to over 50 tools for hotel search, itinerary planning and bookings.
+              About 15,000 travel advisors used Via regularly.
+            </p>
+            <div class="meta mono">Pydantic AI · MCP · Braintrust</div>
+          </article>
+          <article data-category="product">
+            <div class="card-head">
+              <svg viewBox="0 0 22 22" aria-hidden="true">
+                <path fill="#172448" d="M9 1h4v2h2v2h1V3h3v6h2v2h1v2h-3v8H3v-8H0v-2h1V9h2V7h2V5h2V3h2Z" />
+                <path fill="#ffdc9a" d="M9 6h4v2h2v2h2v9H5v-9h2V8h2Z" />
+                <path fill="#e7634e" d="M9 3h4v2h2v2h2v2h2v2h-3V9h-2V7H8v2H6v2H3V9h2V7h2V5h2Z" />
+                <path fill="#74404d" d="M9 13h4v6H9Z" />
+                <path fill="#458aad" d="M10 8h2v3h-2Z" />
+              </svg>
+              <span class="small">Co-founder &amp; CTO</span>
+            </div>
+            <h3>InspectlyAI</h3>
+            <p>
+              I built the system that reads inspection reports and helps homeowners find answers about repairs.
+              Our marketplace connects them with verified contractors.
+            </p>
+            <div class="meta mono">OCR · Retrieval · MCP</div>
+          </article>
+          <article data-category="code">
+            <div class="card-head">
+              <svg viewBox="0 0 22 22" aria-hidden="true">
+                <path d="M1 3h20v15h-8v1h4v2H5v-2h4v-1H1Z" fill="#172448" />
+                <path fill="#5d6fa5" d="M3 5h16v11H3z" />
+                <path fill="#a2f0cf" d="M5 7h2v2h2v3H7v2H5v-3h2v-1H5zM11 12h5v2h-5Z" />
+              </svg>
+              <span class="small">Python</span>
+            </div>
+            <h3>LLM app</h3>
+            <p>
+              A Python app that connects a FastAPI backend to a language model, with separate modules for
+              prompts, data storage and tests.
+            </p>
+            <a
+              href="https://github.com/SharhadBashar/llm-app"
+              class="repo mono inline"
+              aria-label="View repository for LLM app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View repository
+              <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24">
+                <use href="#icon-upRight" />
+              </svg>
+            </a>
+          </article>
+          <article data-category="code">
+            <div class="card-head">
+              <svg viewBox="0 0 22 22" aria-hidden="true">
+                <path fill="#172448" d="M7 1h8v7h-3v3h6v3h3v7h-8v-7h3v-1H6v1h3v7H1v-7h3v-3h6V8H7Z" />
+                <path fill="#77aee8" d="M9 3h4v3H9z" />
+                <path fill="#ffa24e" d="M3 16h4v3H3z" />
+                <path fill="#8fd798" d="M15 16h4v3h-4z" />
+              </svg>
+              <span class="small">System design</span>
+            </div>
+            <h3>AI system designs</h3>
+            <p>
+              A collection of designs for machine learning applications, including image search, podcast
+              analysis and hotel descriptions.
+            </p>
+            <a
+              href="https://github.com/SharhadBashar/ai-system-design"
+              class="repo mono inline"
+              aria-label="View repository for AI system designs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View repository
+              <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24">
+                <use href="#icon-upRight" />
+              </svg>
+            </a>
+          </article>
+        </div>
+      </section>
+      <section id="experience" aria-labelledby="experience-heading">
+        <div class="career-history">
+          <svg class="branches" aria-hidden="true" fill="none">
+            <g class="routes"></g>
+            <path class="spine-edge" />
+            <path class="spine" />
+            <g class="junctions"></g>
+          </svg>
+          <h2 id="experience-heading">
+            <span>Experiences</span>
+            <svg class="fork spark" aria-hidden="true" viewBox="0 0 14 14"><use href="#spark" /></svg>
+            <span id="education">Education</span>
+          </h2>
+          <ol class="timeline" role="list" aria-labelledby="experience-heading">
+            <li data-entry="fora" data-branch="job">
+              <details name="career">
+                <summary>
+                  <span class="entry-meta">
+                    <span class="years mono"><time>2024</time> — <time>2027</time></span>
+                  </span>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/fora.svg" alt="" width="48" height="48" />
+                  <span class="organization">Fora Travel</span>
+                  <span class="role-line">
+                    <span class="branch-label mono">
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
+                      Main
+                    </span>
+                    <span class="role">Senior Applied AI Engineer</span>
+                  </span>
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  I led engineering on Via, an AI assistant that helps about 15,000 travel advisors find
+                  hotels, draft itineraries and book stays.
+                </p>
+              </details>
+            </li>
+            <li data-entry="inspectly" data-branch="founder">
+              <details name="career">
+                <summary>
+                  <span class="entry-meta">
+                    <span class="years mono"><time>2024</time> — <time>2026</time></span>
+                    <span class="branch-label mono">
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
+                      founder
+                    </span>
+                  </span>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/inspectlyai.png" alt="" width="48" height="48" />
+                  <span class="organization">InspectlyAI</span>
+                  <span class="role">Co-founder &amp; CTO</span>
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  I built the backend and AI that read scanned home inspection reports and answer
+                  homeowners’ questions about repairs.
+                </p>
+              </details>
+            </li>
+            <li data-entry="apple" data-branch="job">
+              <details name="career">
+                <summary>
+                  <span class="entry-meta">
+                    <span class="years mono"><time>2023</time> — <time>2024</time></span>
+                  </span>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/apple.svg" alt="" width="48" height="48" />
+                  <span class="organization">Apple</span>
+                  <span class="role">AI/ML Engineer, Apple Intelligence</span>
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  I trained and evaluated language models for Apple products and built a library for teams
+                  to share models and datasets.
+                </p>
+              </details>
+            </li>
+            <li data-entry="azerion" data-branch="job">
+              <details name="career">
+                <summary>
+                  <span class="entry-meta">
+                    <span class="years mono"><time>2021</time> — <time>2023</time></span>
+                  </span>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/azerion.png" alt="" width="48" height="48" />
+                  <span class="organization">Azerion</span>
+                  <span class="role">Senior AI/ML Engineer &amp; Data Scientist</span>
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  I built a search system that finds related podcasts across a collection of 100 million.
+                  Our pipeline processed over 25,000 podcasts a day.
+                </p>
+              </details>
+            </li>
+            <li data-entry="microsoft" data-branch="internship">
+              <details name="career">
+                <summary>
+                  <span class="entry-meta">
+                    <span class="years mono"><time>2020</time> — <time>2022</time></span>
+                    <span class="branch-label mono">
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
+                      internship
+                    </span>
+                  </span>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/microsoft.png" alt="" width="48" height="48" />
+                  <span class="organization">Microsoft</span>
+                  <span class="role">AI/ML Intern</span>
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  I built a navigation model using 32 million traffic and cellular data points and
+                  explored how BERT could improve speech recognition.
+                </p>
+              </details>
+            </li>
+            <li data-entry="waterloo" data-branch="education">
+              <details name="education">
+                <summary>
+                  <span class="entry-meta">
+                    <span class="years mono"><time>2019</time> — <time>2022</time></span>
+                    <span class="branch-label mono">
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
+                      Education
+                    </span>
+                  </span>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/waterloo.svg" alt="" width="48" height="48" />
+                  <span class="organization">University of Waterloo</span>
+                  <span class="role">MSc in Computer Science · AI/ML</span>
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  Master’s thesis · Volumetric Weak Supervision for Semantic Segmentation
+                </p>
+              </details>
+            </li>
+            <li data-entry="montrium" data-branch="job">
+              <details name="career">
+                <summary>
+                  <span class="entry-meta">
+                    <span class="years mono"><time>2017</time> — <time>2019</time></span>
+                  </span>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/montrium.png" alt="" width="48" height="48" />
+                  <span class="organization">Montrium</span>
+                  <span class="role">ML &amp; Software Engineer</span>
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  I built APIs and machine learning tools for a health platform serving over a million
+                  users, including translation across 33 languages.
+                </p>
+              </details>
+            </li>
+            <li data-entry="mcgill" data-branch="education">
+              <details name="education">
+                <summary>
+                  <span class="entry-meta">
+                    <span class="years mono"><time>2012</time> — <time>2017</time></span>
+                    <span class="branch-label mono">
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
+                      Education
+                    </span>
+                  </span>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/mcgill.svg" alt="" width="48" height="48" />
+                  <span class="organization">McGill University</span>
+                  <span class="role">BEng in Honors Electrical Engineering</span>
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  Minor in Software Engineering. Honors thesis · Image Captioning
+                </p>
+              </details>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="research">
+        <h2>Research</h2>
+        <div>
+          <div class="publication">
+            <a
+              class="paper"
+              href="https://uwspace.uwaterloo.ca/handle/10012/18321"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div>
+                <h3>Volumetric Weak Supervision for Semantic Segmentation</h3>
+                <p class="meta mono">University of Waterloo · MSc · 2022</p>
+              </div>
+              <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24">
+                <use href="#icon-upRight" />
+              </svg>
+            </a>
+            <div class="resources mono">
+              <a
+                class="inline"
+                href="../Files/presentationGrad.pptx"
+                download
+                aria-label="Download master’s presentation (PPTX)"
+              >
+                Presentation
+                <svg aria-hidden="true" class="icon download" viewBox="0 0 24 24">
+                  <use href="#icon-download" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="publication">
+            <a class="paper" href="../Files/Thesis.pdf" target="_blank" rel="noopener noreferrer">
+              <div>
+                <h3>Image Captioning</h3>
+                <p class="meta mono">McGill University · BEng · 2017</p>
+              </div>
+              <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24">
+                <use href="#icon-upRight" />
+              </svg>
+            </a>
+            <div class="resources mono">
+              <a
+                class="inline"
+                href="../Files/presentationUGrad.pptx"
+                download
+                aria-label="Download undergraduate presentation (PPTX)"
+              >
+                Presentation
+                <svg aria-hidden="true" class="icon download" viewBox="0 0 24 24">
+                  <use href="#icon-download" />
+                </svg>
+              </a>
+              <a class="inline" href="../Files/poster.pdf" target="_blank" rel="noopener noreferrer">
+                Poster
+                <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24">
+                  <use href="#icon-upRight" />
+                </svg>
+              </a>
+              <a class="inline" href="../Files/brochure.pdf" target="_blank" rel="noopener noreferrer">
+                Brochure
+                <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24">
+                  <use href="#icon-upRight" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact" class="wrap">
+      <div class="footer-row">
+        <div>
+          <h2>Say hello</h2>
+          <a href="mailto:sharhad.bashar@uwaterloo.ca" class="mail inline">
+            sharhad.bashar@uwaterloo.ca
+            <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24"><use href="#icon-upRight" /></svg>
+          </a>
+          <a href="tel:+16466838387" class="mail inline">
+            +1 (646) 683-8387
+            <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24"><use href="#icon-upRight" /></svg>
+          </a>
+        </div>
+        <div class="social mono">
+          <a
+            class="inline button"
+            href="https://calendly.com/sharhadbashar09/new-meeting"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book a call on Calendly, 30 minutes"
+            title="Book a 30-minute call on Calendly"
+          >
+            Book a call
+            <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24"><use href="#icon-upRight" /></svg>
+          </a>
+          <a href="https://github.com/SharhadBashar/" class="inline" target="_blank" rel="noopener noreferrer">
+            GitHub
+            <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24"><use href="#icon-upRight" /></svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/sharhad-bashar/"
+            class="inline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+            <svg aria-hidden="true" class="icon upRight" viewBox="0 0 24 24"><use href="#icon-upRight" /></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-row">
+        <span class="small">© 2026 Sharhad Bashar</span>
+        <a class="mono inline top" href="#top">
+          Back to top
+          <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><use href="#icon-up" /></svg>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

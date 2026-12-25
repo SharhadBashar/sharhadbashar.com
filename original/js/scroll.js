@@ -25,26 +25,31 @@ function newQuote() {
   return quotes[randonNumber];
 }
 
-document.getElementById('famousQuote').innerHTML = newQuote();
-
 function image(){
   var picture = [
-    "../Images/jake.png",
-    "../Images/philip.jpg",
-    "../Images/thomas.jpg",
-    "../Images/lewis.jpg",
-    "../Images/disney.jpg",
-    "../Images/harriet.jpg",
-    "../Images/ali.jpg",
-    "../Images/lee.jpg",
-    "../Images/albert.jpg",
-    "../Images/jobs.jpg",
-    "../Images/mujibur.jpg"
+    "jake.png",
+    "philip.jpg",
+    "thomas.jpg",
+    "lewis.jpg",
+    "disney.jpg",
+    "harriet.jpg",
+    "ali.jpg",
+    "lee.jpg",
+    "albert.jpg",
+    "jobs.jpg",
+    "mujibur.jpg"
   ]
   return picture[quoteNumber];
 }
 
-document.getElementById('famousImage').src = image();
+var quoteElement = document.getElementById('famousQuote');
+var imageElement = document.getElementById('famousImage');
+if (quoteElement) {
+  quoteElement.innerHTML = newQuote();
+  if (imageElement) {
+    imageElement.src = new URL('../../Images/' + image(), document.currentScript.src).href;
+  }
+}
 
 
 
