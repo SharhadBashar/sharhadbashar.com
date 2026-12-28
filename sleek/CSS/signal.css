@@ -1626,9 +1626,16 @@ h3,
   margin-top: 50px;
 }
 [data-view="split"] .timeline li {
+  --leading: var(--logo);
+  --trailing: var(--control);
   position: absolute;
   left: 0;
   width: calc((100% - var(--gutter)) / 2);
+}
+[data-view="split"] .timeline li:not([data-side="right"]) {
+  --leading: var(--control);
+  --trailing: var(--logo);
+  text-align: right;
 }
 [data-view="split"] .timeline [data-side="right"] {
   left: auto;
@@ -1638,14 +1645,22 @@ h3,
   display: none;
 }
 [data-view="split"] .timeline summary {
-  grid-template-columns: var(--logo) minmax(0, 1fr) var(--control);
+  grid-template-columns: var(--leading) minmax(0, 1fr) var(--trailing);
   grid-template-areas:
     "logo meta more"
     "logo org  more";
   padding: 0;
 }
+[data-view="split"] li:not([data-side="right"]) summary {
+  grid-template-areas:
+    "more meta logo"
+    "more org  logo";
+}
+[data-view="split"] li:not([data-side="right"]) .entry-meta {
+  flex-direction: row-reverse;
+}
 [data-view="split"] .entry-body {
-  margin-inline: calc(var(--gap) + var(--logo)) calc(var(--gap) + var(--control));
+  margin-inline: calc(var(--gap) + var(--leading)) calc(var(--gap) + var(--trailing));
   padding-block: 6px 8px;
 }
 [data-view="split"] details[open] .organization,
@@ -1683,17 +1698,20 @@ h3,
     --control: 22px;
     --gap: 4px;
   }
-  [data-view="split"] .timeline summary:has(.branch-label) {
-    grid-template-areas:
-      "logo meta more"
-      "logo tag  tag"
-      "org  org  org";
-    row-gap: 2px;
+  [data-view="split"] .timeline li {
+    --date-row: "logo meta more";
+    --badge-row: "logo tag  tag";
   }
-  [data-view="split"] .timeline summary:not(:has(.branch-label)) {
-    grid-template-areas:
-      "logo meta more"
-      "org  org  org";
+  [data-view="split"] .timeline li:not([data-side="right"]) {
+    --date-row: "more meta logo";
+    --badge-row: "tag  tag  logo";
+  }
+  [data-view="split"] .timeline li summary {
+    grid-template-areas: var(--date-row) "org org org";
+  }
+  [data-view="split"] .timeline summary:has(.branch-label) {
+    grid-template-areas: var(--date-row) var(--badge-row) "org org org";
+    row-gap: 2px;
   }
   [data-view="split"] .entry-meta {
     display: contents;
@@ -1705,6 +1723,9 @@ h3,
   [data-view="split"] .branch-label {
     grid-area: tag;
     justify-self: start;
+  }
+  [data-view="split"] li:not([data-side="right"]) .branch-label {
+    justify-self: end;
   }
 }
 @media (max-width: 355px) {
