@@ -717,8 +717,16 @@ details[open] .more {
   display: grid;
   grid-template-columns: 39% 1fr;
 }
+#experience {
+  padding-block: clamp(40px, 5vw, 72px);
+}
+#experience:not(:has([data-view="split"])) > :is(.seclabel, h2, .career-history) {
+  max-width: clamp(520px, 42vw, 660px);
+  margin-inline: auto;
+}
 #experience-heading {
   text-wrap: balance;
+  scroll-margin-top: calc(var(--compact-height) + 48px);
 }
 #experience-heading .ampersand {
   color: var(--sub);
@@ -726,18 +734,19 @@ details[open] .more {
 }
 .career-history {
   position: relative;
-  margin-top: clamp(26px, 3.2vw, 50px);
+  margin-top: clamp(20px, 2.5vw, 36px);
   --stroke: 2.5px;
   --main: #e45819;
-  --founder: #087c79;
+  --founder: #087442;
   --internship: #0969da;
   --education: #7051bc;
 }
 .night .career-history {
+  --sub: #b2b1b6;
   --main: var(--fire);
-  --founder: #51c9b8;
+  --founder: #4bd586;
   --internship: #58a6ff;
-  --education: #b49bff;
+  --education: #ba98ff;
 }
 [data-branch="main"] {
   --branch: var(--main);
@@ -756,43 +765,73 @@ details[open] .more {
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
   pointer-events: none;
   stroke-width: var(--stroke);
   stroke-linecap: round;
 }
-.branches path {
+.branches :is(path, .route) {
   stroke: var(--branch);
 }
+.branches :is(.axis, .ring, .tick) {
+  stroke: var(--fire);
+}
+.branches :is(.ring, .tick) {
+  stroke-width: 1.4px;
+}
+.branches .crossover {
+  stroke: var(--bg);
+  stroke-width: 8px;
+}
+.branches .junction {
+  fill: var(--branch, var(--fire));
+  stroke: var(--bg);
+  stroke-width: 1.7px;
+}
+.route :is(circle, rect) {
+  fill: var(--bg);
+}
+.route.active :is(circle, rect) {
+  fill: var(--branch);
+  stroke: var(--bg);
+  stroke-width: 1.5px;
+}
+.route.active path {
+  stroke-width: 4px;
+}
+.route.muted {
+  opacity: 0.4;
+}
 .timeline {
-  --gap: clamp(14px, 2vw, 28px);
-  --date-width: clamp(80px, 8vw, 100px);
-  --track: clamp(82px, 10vw, 120px);
-  --logo: clamp(40px, 4.5vw, 56px);
-  --control: clamp(32px, 3.5vw, 44px);
+  --gap: 10px;
+  --track: clamp(56px, 12%, 67px);
+  --logo: 36px;
+  --control: 26px;
   position: relative;
   list-style: none;
   padding: 0;
 }
 .timeline summary {
-  grid-template-columns: var(--date-width) var(--track) var(--logo) minmax(0, 1fr) var(--control);
+  grid-template-columns: var(--track) var(--logo) minmax(0, 1fr) var(--control);
   grid-template-areas:
-    "dates graph logo org  more"
-    "dates graph logo role more";
+    "graph logo meta more"
+    "graph logo org  more";
   gap: 4px var(--gap);
-  padding: clamp(10px, 1.1vw, 16px) 0;
+  min-height: 44px;
+  padding: 16px 0;
+  border-radius: 6px;
 }
 .years {
-  grid-area: dates;
-  justify-self: start;
-  font-size: clamp(12px, 1.2vw, 15px);
+  font-size: 11px;
+  line-height: 1.4;
   color: var(--sub);
   white-space: nowrap;
 }
-.timeline li:first-child .years {
-  color: var(--fire);
-}
-.timeline :is([data-branch="internship"], [data-branch="education"]) .years {
+.entry-meta:has(.branch-label) .years {
   color: var(--branch);
+}
+[data-branch="main"] .entry-meta {
+  --branch: var(--fire);
 }
 .commit {
   grid-area: graph;
@@ -825,28 +864,44 @@ details[open] .more {
 .timeline summary:hover .commit {
   background: var(--branch);
 }
-.position {
+.entry-body {
+  margin-inline: calc(var(--track) + var(--logo) + 2 * var(--gap)) calc(var(--gap) + var(--control));
+  padding-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.entry-title {
   grid-area: org;
+}
+.entry-meta {
+  grid-area: meta;
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  align-items: center;
+  gap: 3px 7px;
 }
 .organization {
-  font: 500 clamp(20px, 2.05vw, 30px) / 1.18 "Space Grotesk", sans-serif;
-  letter-spacing: -0.04em;
+  display: block;
+  font: 500 18px/1.13 "Space Grotesk", sans-serif;
+  letter-spacing: -0.042em;
+  text-wrap: pretty;
 }
 .branch-label {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 7px;
+  padding: 1px 5px;
   border-radius: 5px;
-  font: 500 clamp(11px, 0.94vw, 13px) / 1.4 "IBM Plex Mono", monospace;
-  color: color-mix(in srgb, var(--branch) 84%, var(--fg));
-  background: color-mix(in srgb, var(--branch) 10%, var(--bg));
+  font: 500 11px/1.4 "IBM Plex Mono", monospace;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--branch) 90%, var(--fg));
+  background: color-mix(in srgb, var(--branch) 12%, var(--bg));
+}
+[data-branch="main"] .branch-label {
+  color: var(--fire);
 }
 .branch-label .icon {
+  width: 13px;
+  height: 13px;
   stroke-width: 1.45;
 }
 .timeline .role,
@@ -856,8 +911,11 @@ details[open] .more {
   text-wrap: pretty;
 }
 .timeline .role {
-  grid-area: role;
-  line-height: 1.35;
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.36;
+  letter-spacing: -0.008em;
 }
 .timeline .plus {
   grid-area: more;
@@ -866,8 +924,8 @@ details[open] .more {
   height: var(--control);
 }
 .timeline .plus svg {
-  width: 55%;
-  height: 55%;
+  width: 70%;
+  height: 70%;
 }
 .timeline summary:hover .plus,
 .timeline details[open] .plus {
@@ -876,37 +934,106 @@ details[open] .more {
   color: var(--bg);
 }
 .timeline p {
-  margin-left: calc(var(--date-width) + var(--track) + var(--logo) + 3 * var(--gap));
-  margin-right: calc(var(--control) + var(--gap));
-  padding-bottom: 18px;
+  margin-top: 6px;
   max-width: 62ch;
   line-height: 1.55;
 }
+.timeline .thesis {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(13px, 1.15vw, 16px);
+  color: var(--sub);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.thesis span {
+  display: block;
+  font: 500 11px/1.5 "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--branch);
+  margin-bottom: 4px;
+}
+.timeline [data-branch="education"] p {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  color: var(--fg);
+}
+.timeline p a:hover {
+  color: var(--branch);
+}
+.career-switch:not([hidden]) {
+  --divider: color-mix(in srgb, var(--fg) 25%, var(--bg));
+  color: var(--fire);
+  display: grid;
+  grid-template-columns: 46px 1fr 46px;
+  align-items: center;
+  width: min(100%, 264px);
+  margin: clamp(24px, 2.5vw, 36px) auto 0;
+  border: 1px solid var(--divider);
+  border-radius: 32px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.career-switch span {
+  border-inline: 1px solid var(--divider);
+  text-align: center;
+  line-height: 1.4;
+}
+.career-switch button {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  border-radius: 32px 0 0 32px;
+  transition: background-color 0.2s;
+}
+.career-switch .career-next {
+  border-radius: 0 32px 32px 0;
+}
+.career-switch button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--fire) 12%, var(--bg));
+}
 .company-mark {
+  --inner-size: calc(var(--logo) - 2px);
   grid-area: logo;
   width: var(--logo);
   height: var(--logo);
   object-fit: contain;
-  padding: calc(var(--logo) * 0.19);
+  padding: calc(var(--inner-size) * 0.195);
   border-radius: calc(var(--logo) * 0.26);
   border: 1px solid var(--line);
   background: #fff;
 }
-[data-branch="education"] .company-mark {
-  padding: calc(var(--logo) * 0.13);
+[data-branch="education"] .company-mark,
+[data-entry="western"] .company-mark {
+  padding: calc(var(--inner-size) * 0.13);
+}
+.inspection-mark {
+  padding: calc(var(--inner-size) * 0.14);
+}
+[data-entry="microsoft"] .company-mark {
+  padding: calc(var(--inner-size) * 0.23);
 }
 .night .company-mark {
   background: #17181b;
 }
+[data-entry="brainstation"] .company-mark {
+  background: #17181b;
+  padding: calc(var(--inner-size) * 0.16);
+}
+[data-entry="cnrl"] .company-mark {
+  padding: 0;
+}
 /* These tiles are inverted along with the logo so the outlines stay visible. */
-.night :is(.mono-mark, .inspection-mark) {
+.night .mono-mark {
   background: #e8e7e4;
   border-color: #d5d4d1;
-}
-.night .mono-mark {
   filter: invert(1);
 }
 .night .inspection-mark {
+  background: #e6e7ea;
+  border-color: #d3d4d7;
   filter: invert(1) hue-rotate(180deg);
 }
 .paper {
@@ -1304,46 +1431,8 @@ h3,
   #experience-heading {
     font-size: clamp(34px, 7.4vw, 46px);
   }
-  .timeline {
-    --track: 64px;
-    --logo: 36px;
-    --gap: 11px;
-  }
-  .years {
-    font-size: 11px;
-  }
-  .timeline summary {
-    grid-template-columns: var(--track) var(--logo) max-content minmax(0, 1fr) var(--control);
-    grid-template-areas:
-      "graph logo dates tag  more"
-      "graph logo org   org  more"
-      "graph logo role  role more";
-    row-gap: 3px;
-  }
-  .timeline .position {
-    display: contents;
-  }
-  .organization {
-    grid-area: org;
-    font-size: 18px;
-  }
-  .branch-label {
-    grid-area: tag;
-    justify-self: start;
-    padding: 1px 5px;
-  }
-  .commit {
-    align-self: start;
-    margin-top: 3px;
-  }
-  [data-branch="main"] .commit {
-    margin-left: 3px;
-  }
-  [data-branch="education"] .commit {
-    margin-right: 3px;
-  }
-  .timeline p {
-    margin-inline: calc(var(--track) + var(--logo) + 2 * var(--gap)) 0;
+  .entry-body {
+    margin-right: 0;
   }
   .links {
     font-size: 14px;
@@ -1447,48 +1536,30 @@ h3,
 }
 @media (max-width: 490px) {
   .timeline {
-    --gap: 9px;
-    --track: 51px;
-    --logo: 31px;
-    --control: 20px;
+    --gap: 8px;
+    --track: 46px;
+    --logo: 32px;
+    --control: 24px;
   }
   .timeline summary {
-    grid-template-areas:
-      "graph dates dates tag  more"
-      "graph logo  org   org  org"
-      "graph logo  role  role role";
+    padding-block: 10px;
   }
-  .timeline .plus {
-    border: 0;
-  }
-  .timeline .plus svg {
-    width: 16px;
-    height: 16px;
-  }
-  .timeline p {
+  .entry-body {
     margin-left: calc(var(--track) + var(--gap));
   }
   .timeline .commit {
     width: 11px;
-    margin-top: 4px;
-  }
-  .company-mark {
-    align-self: start;
-    margin-top: 6px;
   }
   .organization {
     font-size: 17px;
-    margin-top: 4px;
-  }
-  .timeline .role {
-    font-size: 13px;
   }
 }
 @media (max-width: 360px) {
   .timeline {
-    --gap: 7px;
-    --track: 45px;
+    --gap: 6px;
+    --track: 38px;
     --logo: 28px;
+    --control: 22px;
   }
 }
 @media (max-width: 435px) {
@@ -1521,5 +1592,131 @@ h3,
   }
   .footbar a {
     gap: 5px;
+  }
+}
+
+/* The center of the split timeline is a shared calendar for both columns. */
+#experience:has([data-view="split"]) > :is(.seclabel, h2) {
+  text-align: center;
+}
+.career-history[data-view="split"] {
+  --main: var(--fg);
+  --gutter: clamp(72px, 14%, 158px);
+  --stroke: 2.7px;
+  max-width: 980px;
+  margin: clamp(46px, 4vw, 58px) auto 0;
+}
+.career-history[data-view="split"]::before,
+.career-history[data-view="split"]::after {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 12px/1.4 "IBM Plex Mono", monospace;
+  color: var(--sub);
+}
+.career-history[data-view="split"]::before {
+  content: attr(data-latest);
+  bottom: calc(100% + 9px);
+}
+.career-history[data-view="split"]::after {
+  content: attr(data-earliest);
+  top: calc(100% + 9px);
+}
+[data-view="split"] + .career-switch {
+  margin-top: 50px;
+}
+[data-view="split"] .timeline li {
+  position: absolute;
+  left: 0;
+  width: calc((100% - var(--gutter)) / 2);
+}
+[data-view="split"] .timeline [data-side="right"] {
+  left: auto;
+  right: 0;
+}
+[data-view="split"] .commit {
+  display: none;
+}
+[data-view="split"] .timeline summary {
+  grid-template-columns: var(--logo) minmax(0, 1fr) var(--control);
+  grid-template-areas:
+    "logo meta more"
+    "logo org  more";
+  padding: 0;
+}
+[data-view="split"] .entry-body {
+  margin-inline: calc(var(--gap) + var(--logo)) calc(var(--gap) + var(--control));
+  padding-block: 6px 8px;
+}
+[data-view="split"] details[open] .organization,
+[data-view="split"] summary:hover .organization {
+  color: var(--branch);
+}
+
+@media (max-width: 740px) {
+  .career-history[data-view="split"] {
+    --gutter: clamp(52px, 14vw, 76px);
+  }
+  [data-view="split"] .timeline {
+    --logo: 30px;
+    --control: 24px;
+    --gap: 6px;
+  }
+  [data-view="split"] .entry-body {
+    margin: 0;
+  }
+  [data-view="split"] .timeline p {
+    font-size: 13px;
+  }
+  [data-view="split"] .thesis span {
+    letter-spacing: 0.02em;
+  }
+  [data-view="split"] .organization {
+    font-size: clamp(16px, 3.4vw, 18px);
+  }
+}
+
+/* On narrow screens, keep the date and badge beside the logo and let titles use both columns. */
+@media (max-width: 490px) {
+  [data-view="split"] .timeline {
+    --logo: 28px;
+    --control: 22px;
+    --gap: 4px;
+  }
+  [data-view="split"] .timeline summary:has(.branch-label) {
+    grid-template-areas:
+      "logo meta more"
+      "logo tag  tag"
+      "org  org  org";
+    row-gap: 2px;
+  }
+  [data-view="split"] .timeline summary:not(:has(.branch-label)) {
+    grid-template-areas:
+      "logo meta more"
+      "org  org  org";
+  }
+  [data-view="split"] .entry-meta {
+    display: contents;
+  }
+  [data-view="split"] .years {
+    grid-area: meta;
+    word-spacing: -0.18em;
+  }
+  [data-view="split"] .branch-label {
+    grid-area: tag;
+    justify-self: start;
+  }
+}
+@media (max-width: 355px) {
+  [data-view="split"] .timeline {
+    --logo: 22px;
+    --control: 20px;
+  }
+  [data-view="split"] .years {
+    word-spacing: -0.4em;
+  }
+  [data-view="split"] .branch-label {
+    padding-inline: 3px;
+    gap: 2px;
   }
 }

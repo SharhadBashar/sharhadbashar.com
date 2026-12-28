@@ -104,46 +104,6 @@ if (navButton) {
   });
 }
 
-// Connect the actual marker centers so wrapping and open entries can change row heights.
-const branches = document.querySelector(".branches");
-if (branches) {
-  const rows = document.querySelectorAll(".timeline [data-entry]");
-  function drawBranches() {
-    const bounds = branches.getBoundingClientRect();
-    const points = {};
-    for (const row of rows) {
-      const node = row.querySelector(".commit").getBoundingClientRect();
-      points[row.dataset.entry] = {
-        x: node.left + node.width / 2 - bounds.left,
-        y: node.top + node.height / 2 - bounds.top,
-      };
-    }
-
-    for (const path of branches.children) {
-      const { from, to } = path.dataset;
-      const end = points[to];
-      const segments = from.split(" ").map((id) => {
-        const start = points[id];
-        if (start.x === end.x) return `M${start.x} ${start.y} V${end.y}`;
-
-        const direction = Math.sign(end.y - start.y);
-        // Separate the internship and university forks where they meet at Montrium.
-        const inset = id === "montrium" && to === "microsoft" ? 14 : 0;
-        const y = start.y + inset * direction;
-        const bend = direction * Math.min(43, Math.abs(end.y - y) * 0.8, Math.max(24, Math.abs(end.x - start.x) * 1.5));
-        return `M${start.x} ${start.y} V${y}
-          C${start.x} ${y + bend * 0.58} ${end.x} ${y + bend * 0.42} ${end.x} ${y + bend}
-          V${end.y}`;
-      });
-      path.setAttribute("d", segments.join(" "));
-    }
-  }
-
-  const observer = new ResizeObserver(drawBranches);
-  for (const row of rows) observer.observe(row);
-  document.fonts.ready.then(drawBranches);
-}
-
 // A pulse travels through the three lobes as the strands turn around the center line.
 const wave = document.querySelector(".contact-wave g");
 if (wave) {

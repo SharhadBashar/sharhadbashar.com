@@ -22,6 +22,7 @@
     </script>
     <link rel="stylesheet" href="CSS/signal.css" />
     <script defer src="js/signal.js"></script>
+    <script defer src="js/career.js"></script>
   </head>
   <body id="top">
     <svg width="0" height="0" aria-hidden="true" style="position: absolute">
@@ -298,195 +299,305 @@
       </section>
       <section id="experience" class="section wrap" aria-labelledby="experience-heading">
         <span class="micro seclabel">02 / Career</span>
-        <h2 id="experience-heading">Experience <span class="ampersand">&amp;</span> Education<span>.</span></h2>
-        <div class="career-history">
-          <svg class="branches" aria-hidden="true" fill="none">
-            <path data-branch="main" data-from="fora" data-to="montrium" />
-            <path data-branch="education" data-from="apple montrium" data-to="waterloo" />
-            <path data-branch="education" data-from="montrium" data-to="mcgill" />
-            <path data-branch="founder" data-from="fora apple" data-to="inspectly" />
-            <path data-branch="internship" data-from="azerion montrium" data-to="microsoft" />
-          </svg>
-          <ol class="timeline" role="list" aria-label="Experience and Education, newest first">
+        <h2 id="experience-heading" tabindex="-1">Experience <span class="ampersand">&amp;</span> education<span>.</span></h2>
+        <div id="career" class="career-history">
+          <svg class="branches" aria-hidden="true" fill="none"></svg>
+          <ol class="timeline" role="list" aria-label="Experience and education, newest first">
             <li data-entry="fora" data-branch="main">
               <details name="career">
                 <summary>
-                  <span class="years"><time>2024</time> — <time>2027</time></span>
                   <span class="commit" aria-hidden="true"></span>
                   <img class="company-mark mono-mark" src="../Images/companies/fora.svg" alt="" width="48" height="48" />
-                  <span class="position">
+                  <span class="entry-title">
                     <span class="organization">Fora Travel</span>
+                    <span class="role">Senior Applied AI Engineer</span>
+                  </span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2024</time> — <time>2027</time></span>
                     <span class="branch-label">
                       <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
                       main
                     </span>
                   </span>
-                  <span class="role">Senior Applied AI Engineer</span>
                   <span class="plus" aria-hidden="true">
                     <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
                   </span>
                 </summary>
-                <p>
-                  I led engineering on Via, an AI assistant that helps about 15,000 travel advisors find
-                  hotels, draft itineraries and book stays.
-                </p>
+                <div class="entry-body">
+                  <p>
+                    I led engineering on Via, an AI assistant that helps about 15,000 travel advisors find
+                    hotels, draft itineraries and book stays.
+                  </p>
+                </div>
               </details>
             </li>
-            <li data-entry="inspectly" data-branch="founder">
+            <li data-entry="inspectly" data-branch="founder" data-side="right">
               <details name="career">
                 <summary>
-                  <span class="years"><time>2024</time> — <time>2026</time></span>
                   <span class="commit" aria-hidden="true"></span>
                   <img class="company-mark inspection-mark" src="../Images/companies/inspectlyai.png" alt="" width="48" height="48" />
-                  <span class="position">
+                  <span class="entry-title">
                     <span class="organization">InspectlyAI</span>
+                    <span class="role">Co-founder &amp; CTO</span>
+                  </span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2024</time> — <time>2026</time></span>
                     <span class="branch-label">
                       <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
                       founder
                     </span>
                   </span>
-                  <span class="role">Co-founder &amp; CTO</span>
                   <span class="plus" aria-hidden="true">
                     <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
                   </span>
                 </summary>
-                <p>
-                  I built the backend and AI that read scanned home inspection reports and answer
-                  homeowners’ questions about repairs.
-                </p>
+                <div class="entry-body">
+                  <p>
+                    I built the backend and AI that read scanned home inspection reports and answer
+                    homeowners’ questions about repairs.
+                  </p>
+                </div>
+              </details>
+            </li>
+            <li data-entry="brainstation" data-branch="main" data-side="right">
+              <details name="career">
+                <summary>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/brainstation.svg" alt="" width="48" height="48" />
+                  <span class="entry-title">
+                    <span class="organization">BrainStation</span>
+                    <span class="role">Instructor</span>
+                  </span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2025</time></span>
+                  </span>
+                  <span class="plus" aria-hidden="true">
+                    <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
+                  </span>
+                </summary>
+                <div class="entry-body">
+                  <p>I taught at BrainStation while working as a senior applied AI engineer at Fora Travel.</p>
+                </div>
               </details>
             </li>
             <li data-entry="apple" data-branch="main">
               <details name="career">
                 <summary>
-                  <span class="years"><time>2023</time> — <time>2024</time></span>
                   <span class="commit" aria-hidden="true"></span>
                   <img class="company-mark mono-mark" src="../Images/companies/apple.svg" alt="" width="48" height="48" />
-                  <span class="position">
+                  <span class="entry-title">
                     <span class="organization">Apple</span>
+                    <span class="role">AI/ML Engineer, Apple Intelligence</span>
                   </span>
-                  <span class="role">AI/ML Engineer, Apple Intelligence</span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2023</time> — <time>2024</time></span>
+                  </span>
                   <span class="plus" aria-hidden="true">
                     <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
                   </span>
                 </summary>
-                <p>
-                  I trained and evaluated language models for Apple products and built a library for teams
-                  to share models and datasets.
-                </p>
+                <div class="entry-body">
+                  <p>
+                    I trained and evaluated language models for Apple products and built a library for teams
+                    to share models and datasets.
+                  </p>
+                </div>
               </details>
             </li>
             <li data-entry="azerion" data-branch="main">
               <details name="career">
                 <summary>
-                  <span class="years"><time>2021</time> — <time>2023</time></span>
                   <span class="commit" aria-hidden="true"></span>
                   <img class="company-mark" src="../Images/companies/azerion.png" alt="" width="48" height="48" />
-                  <span class="position">
+                  <span class="entry-title">
                     <span class="organization">Azerion</span>
+                    <span class="role">Senior AI/ML Engineer &amp; Data Scientist</span>
                   </span>
-                  <span class="role">Senior AI/ML Engineer &amp; Data Scientist</span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2021</time> — <time>2023</time></span>
+                  </span>
                   <span class="plus" aria-hidden="true">
                     <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
                   </span>
                 </summary>
-                <p>
-                  I built a search system that finds related podcasts across a collection of 100 million.
-                  Our pipeline processed over 25,000 podcasts a day.
-                </p>
+                <div class="entry-body">
+                  <p>
+                    I built a search system that finds related podcasts across a collection of 100 million.
+                    Our pipeline processed over 25,000 podcasts a day.
+                  </p>
+                </div>
               </details>
             </li>
             <li data-entry="microsoft" data-branch="internship">
               <details name="career">
                 <summary>
-                  <span class="years"><time>2020</time> — <time>2022</time></span>
                   <span class="commit" aria-hidden="true"></span>
                   <img class="company-mark" src="../Images/companies/microsoft.png" alt="" width="48" height="48" />
-                  <span class="position">
+                  <span class="entry-title">
                     <span class="organization">Microsoft</span>
+                    <span class="role">AI/ML Intern</span>
+                  </span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2020</time> — <time>2022</time></span>
                     <span class="branch-label">
                       <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
                       internship
                     </span>
                   </span>
-                  <span class="role">AI/ML Intern</span>
                   <span class="plus" aria-hidden="true">
                     <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
                   </span>
                 </summary>
-                <p>
-                  I built a navigation model using 32 million traffic and cellular data points and
-                  explored how BERT could improve speech recognition.
-                </p>
+                <div class="entry-body">
+                  <p>
+                    I built a navigation model using 32 million traffic and cellular data points and
+                    explored how BERT could improve speech recognition.
+                  </p>
+                </div>
               </details>
             </li>
-            <li data-entry="waterloo" data-branch="education">
+            <li data-entry="waterloo" data-branch="education" data-side="right">
               <details name="career">
                 <summary>
-                  <span class="years"><time>2019</time> — <time>2022</time></span>
                   <span class="commit" aria-hidden="true"></span>
                   <img class="company-mark" src="../Images/companies/waterloo.svg" alt="" width="48" height="48" />
-                  <span class="position">
+                  <span class="entry-title">
                     <span class="organization">University of Waterloo</span>
+                    <span class="role">MSc in Computer Science · AI/ML</span>
+                  </span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2019</time> — <time>2022</time></span>
                     <span class="branch-label">
                       <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
-                      Education
+                      education
                     </span>
                   </span>
-                  <span class="role">MSc in Computer Science · AI/ML</span>
                   <span class="plus" aria-hidden="true">
                     <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
                   </span>
                 </summary>
-                <p>
-                  Master’s thesis · Volumetric Weak Supervision for Semantic Segmentation
-                </p>
+                <div class="entry-body">
+                  <span class="thesis"><span>Master’s thesis</span>Volumetric Weak Supervision for Semantic Segmentation</span>
+                  <p>
+                    <a href="https://uwspace.uwaterloo.ca/handle/10012/18321" target="_blank" rel="noopener noreferrer">Read thesis ↗</a>
+                    <a href="../Files/presentationGrad.pptx" download>Download slides ↓</a>
+                  </p>
+                </div>
               </details>
             </li>
             <li data-entry="montrium" data-branch="main">
               <details name="career">
                 <summary>
-                  <span class="years"><time>2017</time> — <time>2019</time></span>
                   <span class="commit" aria-hidden="true"></span>
                   <img class="company-mark" src="../Images/companies/montrium.png" alt="" width="48" height="48" />
-                  <span class="position">
+                  <span class="entry-title">
                     <span class="organization">Montrium</span>
+                    <span class="role">ML &amp; Software Engineer</span>
                   </span>
-                  <span class="role">ML &amp; Software Engineer</span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2017</time> — <time>2019</time></span>
+                  </span>
                   <span class="plus" aria-hidden="true">
                     <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
                   </span>
                 </summary>
-                <p>
-                  I built APIs and machine learning tools for a health platform serving over a million
-                  users, including translation across 33 languages.
-                </p>
+                <div class="entry-body">
+                  <p>
+                    I built APIs and machine learning tools for a health platform serving over a million
+                    users, including translation across 33 languages.
+                  </p>
+                </div>
               </details>
             </li>
-            <li data-entry="mcgill" data-branch="education">
+            <li data-entry="cnrl" data-branch="internship">
               <details name="career">
                 <summary>
-                  <span class="years"><time>2012</time> — <time>2017</time></span>
                   <span class="commit" aria-hidden="true"></span>
-                  <img class="company-mark" src="../Images/companies/mcgill.svg" alt="" width="48" height="48" />
-                  <span class="position">
-                    <span class="organization">McGill University</span>
+                  <img class="company-mark" src="../Images/companies/cnrl.svg" alt="" width="48" height="48" />
+                  <span class="entry-title">
+                    <span class="organization">CNRL</span>
+                    <span class="role">Electrical Engineering Intern</span>
+                  </span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2015</time> — <time>2016</time></span>
                     <span class="branch-label">
                       <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
-                      Education
+                      internship
                     </span>
                   </span>
-                  <span class="role">BEng in Honors Electrical Engineering</span>
                   <span class="plus" aria-hidden="true">
                     <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
                   </span>
                 </summary>
-                <p>
-                  Minor in Software Engineering. Honors thesis · Image Captioning
-                </p>
+                <div class="entry-body">
+                  <p>I programmed in C during my electrical engineering internship at Canadian Natural Resources in Fort Mackay, Alberta.</p>
+                </div>
+              </details>
+            </li>
+            <li data-entry="western" data-branch="internship">
+              <details name="career">
+                <summary>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/western.svg" alt="" width="48" height="48" />
+                  <span class="entry-title">
+                    <span class="organization">Western University</span>
+                    <span class="role">Robotic Surgery Intern</span>
+                  </span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2013</time> — <time>2014</time></span>
+                    <span class="branch-label">
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
+                      internship
+                    </span>
+                  </span>
+                  <span class="plus" aria-hidden="true">
+                    <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
+                  </span>
+                </summary>
+                <div class="entry-body">
+                  <p>I worked on robotic surgery at Western while studying electrical engineering at McGill.</p>
+                </div>
+              </details>
+            </li>
+            <li data-entry="mcgill" data-branch="education" data-side="right">
+              <details name="career">
+                <summary>
+                  <span class="commit" aria-hidden="true"></span>
+                  <img class="company-mark" src="../Images/companies/mcgill.svg" alt="" width="48" height="48" />
+                  <span class="entry-title">
+                    <span class="organization">McGill University</span>
+                    <span class="role">BEng in Honors Electrical Engineering<br />Minor in Software Engineering</span>
+                  </span>
+                  <span class="entry-meta">
+                    <span class="years"><time>2012</time> — <time>2017</time></span>
+                    <span class="branch-label">
+                      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-branch" /></svg>
+                      education
+                    </span>
+                  </span>
+                  <span class="plus" aria-hidden="true">
+                    <svg class="icon more" viewBox="0 0 24 24"><use href="#icon-more" /></svg>
+                  </span>
+                </summary>
+                <div class="entry-body">
+                  <span class="thesis"><span>Honors thesis</span>Image Captioning</span>
+                  <p>
+                    <a href="../Files/Thesis.pdf" target="_blank" rel="noopener noreferrer">Read thesis ↗</a>
+                    <a href="../Files/presentationUGrad.pptx" download>Download slides ↓</a>
+                  </p>
+                </div>
               </details>
             </li>
           </ol>
+        </div>
+        <div class="career-switch" role="group" aria-label="Career views" hidden>
+          <button type="button" class="career-prev" aria-controls="career" aria-label="Previous view">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+          </button>
+          <span aria-live="polite" aria-atomic="true"></span>
+          <button type="button" class="career-next" aria-controls="career" aria-label="Next view">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
         </div>
       </section>
       <section id="research" class="section split wrap">
